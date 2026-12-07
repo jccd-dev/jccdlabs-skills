@@ -27,15 +27,23 @@ Fix known issues, address outstanding comments, and run relevant checks, so memb
 
 1. Give each member the request, the goal and constraints, the relevant code or documents, and the checks already run. For visual work, give screenshots or the running URL; members can't judge UI from code alone.
 2. Keep reviews read-only. Don't edit files while a member still reviews the same checkout.
-3. Ask each member for a score out of 10, the reasons for it, and the changes that would raise it.
+3. Ask each member for a score out of 10, the reasons for it, and the changes that would raise it, as findings rather than patches. Tell members that simplicity counts toward the score: removing code that the request doesn't need raises it, and additions must be justified by a demonstrated defect or the request.
 4. When a result arrives, check its findings against the code at once while the others run. If the user marked a member non-blocking, don't wait for it; treat a late result as feedback without a score.
 5. Average the scores members gave. The round passes when the average meets the pass score, or, with no target, when every member is satisfied.
 6. Report the round summary below before doing anything else.
-7. If the round passed, stop. Otherwise apply the changes the parent agrees with and the request covers, then start the next round with a fresh review.
+7. If the round passed, stop. Otherwise apply only the changes that pass the filter below, then start the next round with a fresh review.
 
 Stop when a round passes, the average stops rising, or max rounds is reached; say which.
 
-Fight scope creep. Members will suggest more than the request needs. Reject additions outside the request and list them as follow-ups instead.
+### Filter every suggestion
+
+Members suggest more than the request needs, and some models add code freely. Before applying a suggestion, the parent checks it against the code:
+
+- **Apply** when it fixes a demonstrated defect or something the request asked for, using the smallest change that does it.
+- **Follow-up** for anything else: new features, options, abstractions, refactors, extra tests beyond the risk, or "while you're here" improvements.
+- **Ask the user** for optional hardening that adds real complexity: state the failure scenario, its consequence, the evidence for its likelihood, and the cost.
+
+After applying, run kurobe-implementer's bloat check on the round's diff.
 
 ### Round summary
 
@@ -46,7 +54,8 @@ Fight scope creep. Members will suggest more than the request needs. Reject addi
 | --- | --- | --- |
 | <member> | <score>/10 | <one line> |
 
-Fixes applied: <list, or none>
+Fixes applied: <list, or none> (net lines: <+n/−n>)
+Follow-ups: <rejected suggestions, or none>
 Next: <stop, or what the next round checks>
 ```
 

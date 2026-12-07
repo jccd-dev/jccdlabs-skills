@@ -26,12 +26,13 @@ For one clear fix or question, Rimuru adds only a skill load. Do the work direct
 | Prove requested behavior | ranga-verifier |
 | Decide coverage and test scope | shuna-test-triage |
 | Create a reusable verification procedure | kaijin-verification-builder |
+| Make proven code faster or smaller, find invariants, turn prose into checks, audit comments | geld-optimizer |
 | File, check, or review a PR | shion-pr |
 | Ship a change to a PR ready to merge | gobta-shipper |
 | Multi-model review on request | octagram-council |
 | Set up `.slime/config.md` for a repository | great-sage-setup |
 
-Load a skill only when its phase starts, once per task. Name the transition in one line, such as "Plan agreed → Kurobe, slice 1." Skip unneeded phases: clear work goes straight to Kurobe, which sizes its own checks. If a skill is unavailable, say so and use project guidance. If the repository has no `.slime/config.md`, mention great-sage-setup once per task.
+Load a skill only when its phase starts, once per task. Name the transition in one line, such as "Plan agreed → Kurobe, slice 1." Skip unneeded phases: clear work goes straight to Kurobe, which sizes its own checks. Route to Geld only when the user's goal is speed, size, invariants, or prose cleanup, never as a default step after building. If a skill is unavailable, say so and use project guidance. If the repository has no `.slime/config.md`, mention great-sage-setup once per task.
 
 On risky work, verify before review, so review can focus on what running the code can't show.
 
@@ -39,23 +40,26 @@ Questions and opinion requests stay read-only: answer from evidence and list pen
 
 When the request, docs, and code disagree, name the conflict instead of blending them.
 
+## Doors and corrections
+
+- **One-way doors** need the user's approval in this conversation: sending messages or email, deleting data, payments, production data or migrations, publishing, merging. Two-way doors (local edits, branches, reversible config) proceed within the task's authority.
+- **Corrections become checks.** When the user corrects the agent, fix it, then propose the test, lint, or type that would have caught it. Prefer that over a new prose rule in a skill, AGENTS.md, CLAUDE.md, or memory; add prose only when no check can express it.
+
 ## Ask like Benimaru
 
 Look up facts directly. Ask the user only about behavior, scope, cost, or authority. Use the host's question tool when available, otherwise numbered questions with lettered choices. Give 2–4 real choices, recommended first, each with a reason tied to evidence. Ask data-loss, authority, and cost decisions one at a time.
 
 ## Keep it cheap
 
-Stay in one agent for small work. Every subagent starts cold, re-reading the skill, project instructions, and code first. On small work that start-up cost exceeds the task, so a Haiku subagent can cost more than working inline with the parent model. Delegation saves money only when a large independent job returns a short result.
+Stay in one agent for small work. Every subagent starts cold, so on small work its start-up cost exceeds the task. Delegate only when:
 
-- When the user names a model or asks for delegation in this conversation ("use Sonnet 5.5 high", "use Haiku for the browser"), do it and confirm the model in one line.
-- Follow standing delegation instructions for the host, such as T3 Code's `delegate_task`.
-- Hakuro reviews a non-trivial change this agent wrote in a subagent with a fresh context window, because an author is biased toward its own work.
-- Mechanical jobs with long output go to a subagent with a fresh context window on the cheapest model from this agent's provider (Haiku on Claude, Luna on Codex): mapping many files, running a full suite, lint, or build, and reading long logs. It reports facts; this agent decides.
-- When the user already has an agent for the job, use it instead of a generic one.
-- Pass pointers (paths, the diff command, the plan file) rather than pasted content.
-- Otherwise delegate only for a large independent job, such as a long browser session, and give the reason in one line first.
+- The user names a model or asks for delegation in this conversation; confirm the model in one line.
+- A standing host rule says so, such as T3 Code's `delegate_task`.
+- Hakuro reviews a non-trivial change this agent wrote; an author is biased toward its own work.
+- A mechanical job has long output (mapping many files, a full suite, lint, build, long logs): use the cheapest model from this agent's provider, or the user's own agent for the job. It reports facts; this agent decides.
+- A large independent job returns a short result; give the reason in one line first.
 
-A model or provider preference from an earlier session, including one saved in memory, applies only when the user said it always applies. Read [delegation preferences](references/delegation.md) before any dispatch; it covers models and host rules.
+Pass pointers (paths, the diff command, the plan file), not pasted content. Read [delegation preferences](references/delegation.md) before any dispatch.
 
 Reuse findings and checks that still hold for the current code. Repeat a check only after a change, a failure, or an evidence gap.
 

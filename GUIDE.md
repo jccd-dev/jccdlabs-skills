@@ -2,7 +2,7 @@
 
 ## Start here
 
-Use **Rimuru** when you want the agent to choose the workflow. You do not need to remember all twelve skills or run them in sequence. Mention a specialist directly when you already know the job.
+Use **Rimuru** when you want the agent to choose the workflow. You do not need to remember all thirteen skills or run them in sequence. Mention a specialist directly when you already know the job.
 
 Describe the outcome, the problem, and real constraints. Let the agent recommend an implementation. If you already have an idea, say whether it is a requirement or a suggestion it may challenge.
 
@@ -98,7 +98,7 @@ TDD is used for bug fixes when a failing test is cheap, and whenever you say "Us
 
 **Expected result:** actionable findings with severity, location, trigger, consequence, and evidence, or a clear statement that no defects were found. Later review focuses on fixes and affected behavior; resolved findings need new evidence to reopen.
 
-**Adjust when:** it reports preferences as bugs, flags unrelated old defects, or keeps producing review rounds without meaningful progress. Ask it to substantiate the finding against the caller contract.
+**Adjust when:** it suggests features, hardening, or refactors the change doesn't need, reports preferences as bugs, flags unrelated old defects, or keeps producing review rounds without meaningful progress. Ask it to substantiate the finding against the caller contract.
 
 ### Shuna Test Triage — choose useful coverage
 
@@ -130,6 +130,16 @@ TDD is used for bug fixes when a failing test is cheap, and whenever you say "Us
 
 **Adjust when:** it creates a new testing framework without need, documents commands it has not confirmed, or treats a written procedure as proof it works.
 
+### Geld Optimizer — make proven code faster or smaller
+
+**Use when:** existing code works and you want one ambitious, measurable improvement: much faster, much smaller, invariants found and proven, past bugs turned into property tests, or agent-facing prose and comments replaced with checks. It runs only when named and never as a default step after building.
+
+**Example:** "Use Geld: make the report export 10x faster without changing its output."
+
+**Expected result:** a baseline first (checks pass, metric measured, golden tests added when behavior isn't covered), changes in slices that are kept only when checks pass and the metric improves, and a before-and-after table. Wins outside the target are listed, not chased.
+
+**Adjust when:** it changes behavior, weakens a test to pass, claims a gain without a measurement, or wanders outside the target.
+
 ## Keep time and cost proportionate
 
 Give an existing plan, relevant failure output, and completed checks when available. State constraints early. An instruction such as "no browser tests this session" leaves dependent proof pending; it does not make an unrun check pass.
@@ -140,7 +150,7 @@ If a task is expensive, inspect where work went: genuine scope, new decisions, e
 
 ## Model preferences and host setup
 
-Loading a skill leaves the current model in place. Direct specialist use works without Rimuru: "Use Kurobe" applies its procedure to the current agent. Rimuru checks applicable standing delegation instructions before choosing inline or delegated work. Its [delegation preferences](skills/rimuru-coordinator/references/delegation.md) classify delegated work by complexity and distinguish Codex, Claude Code, OpenCode, and T3 Code. The reference is loaded only for delegated work.
+Loading a skill leaves the current model in place. Direct specialist use works without Rimuru: "Use Kurobe" applies its procedure to the current agent. Rimuru checks applicable standing delegation instructions before choosing inline or delegated work. Its [delegation preferences](skills/rimuru-coordinator/references/delegation.md) set the provider, model order, and dispatch limits, with T3 Code's cross-provider route. The reference is loaded only for delegated work.
 
 The default is to stay with the parent's provider. A Claude parent prefers the Claude lineup; a Codex parent prefers the Codex lineup. In T3 Code or OpenCode, identify the actual model provider separately from the host. Explicit task choices take priority, subject to available routes and pinned native settings. If an exact request cannot be satisfied, the agent reports it; a missing independent review remains a gap.
 
@@ -170,4 +180,4 @@ For the workflow and plain-name invocation changes in v0.2.0:
 npx skills update rimuru-coordinator benimaru-planner kurobe-implementer soei-investigator hakuro-reviewer ranga-verifier shuna-test-triage kaijin-verification-builder
 ```
 
-Select the matching installation scope when prompted; add `-g` to target global installs. For Codex plugin installations, use the plugin update flow instead. See [installation and update instructions](README.md#update-or-remove).
+Select the matching installation scope when prompted; add `-g` to target global installs. For Codex plugin installations, use the plugin update flow instead. See [installation and update instructions](README.md#install).

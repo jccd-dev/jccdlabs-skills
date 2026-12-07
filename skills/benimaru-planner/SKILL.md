@@ -16,10 +16,11 @@ Restate briefly, without copying the request:
 - **Outcome:** what should be true when this is done.
 - **Problem:** what is wrong or missing today, and for whom.
 - **Done when:** the observable check that proves it works. It must be runnable; if it can't be run cheaply, the first slice creates a way to run it.
+- **Invariants:** rules that must stay true throughout, such as "the order total equals the sum of its items." Name them when they exist; they become checks.
 
 Mark assumptions. Treat the user's implementation ideas as suggestions to evaluate unless stated as requirements. When the request, docs, and code disagree, name the conflict instead of blending them.
 
-Then read the relevant code, docs, and callers. When that means many files or an unknown owner, hand the mapping to a read-only subagent with a fresh context window on the cheapest model from this agent's provider (such as Haiku or Luna), or the user's own agent for the job, and ask for `path:line` findings, not file dumps. Read one or two known files directly. Find facts directly: if a read or command can answer it, don't ask. Ask the user only about intent, scope, behavior, cost, or authority.
+Then read the relevant code, docs, and callers. Hand wide mapping to a cheap read-only subagent that returns `path:line` findings. Find facts directly: if a read or command can answer it, don't ask. Ask the user only about intent, scope, behavior, cost, or authority.
 
 ## 2. Ask before proposing
 
@@ -38,7 +39,7 @@ Wait for the answers. Ask another round only when an answer opens a new conseque
 
 Lead with the verdict. For "is it worth it?" or "should we?", answer yes or no first, then why.
 
-Recommend the simplest approach that meets the outcome, reusing existing patterns and dependencies. Name the main alternative and why it lost. Include affected areas, data or migration effects, and the main failure risk when they matter. For a new project or module, say where the code will live and what its public interface is; load the `codebase-design` skill when available.
+Recommend the simplest approach that meets the outcome, reusing existing patterns and dependencies. Leave out options, configuration, and flexibility nobody asked for, and name them in one line as follow-ups. Name the main alternative and why it lost. Include affected areas, data or migration effects, and the main failure risk when they matter. For a new project or module, say where the code will live and what its public interface is; load the `codebase-design` skill when available.
 
 When the uncertainty is something the user could see rather than answer, such as how a UI feels or whether a state model holds, suggest a throwaway prototype if authorized.
 
@@ -47,7 +48,7 @@ When the uncertainty is something the user could see rather than answer, such as
 Scale detail to the task. Small work gets a few lines.
 
 - Ordered steps, each with the check that proves it.
-- For work too large for one reliable session, split it into the fewest slices that can each be built and checked alone. Give each an outcome, dependencies, and completion check.
+- For work too large for one reliable session, split it into the fewest slices that can each be built and checked alone. Make slice 1 a tracer bullet: the thinnest path that works end to end, before any layer is filled in. Give each slice an outcome, dependencies, and completion check.
 
 To save the plan, write one Markdown file at the requested path, else in the plans folder from `.slime/config.md` if present, else under `docs/plans/`, named `YYYY-MM-DD-<slug>.md`, with a checkbox per slice for implementation to tick:
 
@@ -57,10 +58,11 @@ To save the plan, write one Markdown file at the requested path, else in the pla
 Outcome: …
 Problem: …
 Done when: …
+Invariants: <when any>
 Decisions: <question → answer, one line each>
 
 ## Slices
-- [ ] 1. <outcome> — check: <command or observation>
+- [ ] 1. <tracer bullet outcome> — check: <command or observation>
 - [ ] 2. <outcome> — depends on 1 — check: …
 ```
 

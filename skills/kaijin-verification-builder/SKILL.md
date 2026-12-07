@@ -19,7 +19,7 @@ For complex projects, keep a small map of important behaviors, their checks, and
 
 Before handoff, see each new check fail against a safe deliberate break or known-bad state; a check never seen failing proves nothing. A procedure never executed is a draft. Record covered paths and the commit the procedure last synced to.
 
-Turn a recurring mechanical mistake into an automatic check instead of more prose. When a project already has failures, fail only on new ones so the old ones can't hide them.
+Turn a recurring mechanical mistake or a user correction into an automatic check instead of more prose. When a project already has failures, fail only on new ones so the old ones can't hide them.
 
 ## Maintenance
 

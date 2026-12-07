@@ -10,7 +10,7 @@ Prove the requested behavior against conditions from the request and project req
 ## Steps
 
 1. Read project guidance, existing checks, and any verification procedure. Before running anything, confirm its target, effects, dependencies, and whether its test data stays.
-2. Run the project's typecheck, lint, and existing tests first. When a failure touches the work being verified, report it and stop before any hands-on check. Run checks with long output in a subagent with a fresh context window on the cheapest model from this agent's provider (such as Haiku or Luna), or the user's own runner agent; it returns the exit code and failing output verbatim, and this agent judges the result.
+2. Run the project's typecheck, lint, and existing tests first. When a failure touches the work being verified, report it and stop before any hands-on check. Run long-output checks in a cheap subagent that returns the exit code and failing output verbatim; this agent judges the result.
 3. Give each condition the smallest check that proves it, within task permissions, using the table below. Prefer existing browser or app coverage, then a safe hands-on check for remaining visible behavior.
 4. Inspect the real result or user journey. A build or typecheck proves only what it checks; reading code isn't running it. Skipped tests count as not run. Save evidence before cleaning up anything the task created.
 
@@ -28,7 +28,7 @@ Use the host's browser tool or the project's browser tests, with one journey per
 
 Where a condition protects data or access, also try one input that must be refused, and confirm nothing changed.
 
-When the user must run a check, such as on a server, give paste-ready commands: real values, which user, whether `sudo` is needed, and expected output. For an unknown value, give the command that finds it first.
+When the user must run a check, such as on a server, give paste-ready commands: real values, which user, whether `sudo` is needed, and expected output, with the command that finds any unknown value first.
 
 ## Evidence
 

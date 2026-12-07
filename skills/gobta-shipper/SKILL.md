@@ -17,7 +17,7 @@ Ask questions with the host's question tool, and only when a step can't continue
 
 1. If the work isn't finished, finish it with kurobe-implementer. On the base branch, create a branch first.
 2. Prove it with ranga-verifier. On a failure, fix and rerun; after two failed fixes for the same symptom, stop and report.
-3. Review it with hakuro-reviewer in a fresh subagent. Use octagram-council instead when the user asked for it. Fix must-fix findings and return to step 2.
+3. Review it with hakuro-reviewer in a fresh subagent. Use octagram-council instead when the user asked for it. Fix must-fix findings with the smallest change and return to step 2. Don't fix should-fix findings or notes here; list them in the PR body under the evidence for the user to decide.
 4. Commit and push the branch.
 5. File the PR with shion-pr, including the evidence from step 2 and any council table.
 6. Run shion-pr's check before merge. Fix what this change caused and repeat from step 2.

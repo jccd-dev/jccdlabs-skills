@@ -1,0 +1,6 @@
+interface:
+  display_name: "Geld — Optimize"
+  short_description: "Make proven code faster or smaller with measured proof"
+  default_prompt: "Use $geld-optimizer to make this faster and prove it with a benchmark."
+policy:
+  allow_implicit_invocation: false
