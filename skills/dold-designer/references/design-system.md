@@ -53,6 +53,6 @@ Name color roles so they map one-to-one onto component-library variables later (
 
 Every rule carries its reason in a clause, so a later builder can judge an unforeseen case.
 
-## system.html
+## System page template
 
-One self-contained page that imports `tokens.css` and shows: every color role as a swatch with hex and its contrast result, light and dark side by side; the type scale with real copy; the spacing scale as bars; radius and elevation samples; each component from section 6 in every state. Open it in the browser when available and check both themes before reporting.
+The builder makes `system.html`: one self-contained page that imports `tokens.css` and shows: every color role as a swatch with hex and its contrast result, light and dark side by side; the type scale with real copy; the spacing scale as bars; radius and elevation samples; each component from section 6 in every state. Dold opens it in the browser when available and checks both themes and every token before the gate.

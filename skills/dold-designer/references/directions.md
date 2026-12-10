@@ -1,19 +1,23 @@
 # Three directions
 
-## Plan each before building
+Dold writes the specs, finds the images, and checks the result; the builder skill builds every page from a spec and the templates below.
 
-For each direction write a header, then review it against the brief: if a choice is what any similar product would get, revise it and say what changed.
+## Spec
+
+For each direction write a section in `directions/plan.md`, then review it against the brief: if a choice is what any similar product would get, revise it and say what changed.
 
 - **Name and thesis**: one sentence. Name from the world or a design tradition (Swiss grid, editorial, instrument panel), never "Modern" or "Option A".
-- **Palette strategy** with seeds run through `scripts/palette.mjs`.
+- **Palette strategy** with seeds run through `scripts/palette.mjs`, and its CSS output pasted as the direction's tokens.
 - **Type**: one or two families, with roles and a scale. Choose for the world and the reading task; distinct from the families used on the other two directions.
 - **Layout**: an ASCII wireframe of the first screen, alignment, density.
 - **Signature**: the one memorable thing, placed where it matters. Boldness lives there; everything around it stays quiet.
 - **Risk**: how this direction could fail for this user.
+- **Content**: the sections or screens to show (the first screen plus two or three representative ones; for an app, the main work screen and one state such as empty or error), with real copy from the brief and labeled slots for missing facts.
+- **Images**: chosen photos with their URLs and treatment (crop, tone, framing), by the images rule below.
 
 The three differ on at least three of: layout and density, color strategy, type role, material and surface treatment, imagery, motion energy.
 
-## Style board
+## Board template
 
 `directions/board.html` is one self-contained page: a grid of tiles, one per direction, plus a short "how to read these" tile. The tiles share one anatomy so differences come from the worlds, not from what each tile chose to show. Each tile is drawn entirely in its own direction's tokens and fonts:
 
@@ -28,20 +32,19 @@ The three differ on at least three of: layout and density, color strategy, type 
 
 Tiles reflow to one column on phones. The board's own chrome (page background, gaps, the how-to tile) stays neutral so it never competes with the tiles.
 
-## Style tile
+## Style tile template
 
-`.slime/design/direction.html` grows the chosen tile into a full page in the same anatomy, with every part shown in all its variants: the full palette roles in light and dark, the type scale on real copy, every button and status variant with hover and focus, the key component in its empty, loading, and error states, a few rows, imagery samples with their treatment, and the signature in use. The direction's thesis, invariants, controlled variables, motion grammar, and anti-patterns are written on the page next to the parts they govern, so one file is both the picture and the rule.
+`.slime/design/direction.html` grows the chosen tile into a full page in the same anatomy, with every part shown in all its variants: the full palette roles in light and dark, the type scale on real copy, every button and status variant with hover and focus, the key component in its empty, loading, and error states, a few rows, imagery samples with their treatment, and the signature in use. The rules from `direction.md` (thesis, invariants, controlled variables, motion grammar, anti-patterns) are written on the page next to the parts they govern, so one file is both the picture and the rule.
 
-## Build
+## Prototype template
 
-- One self-contained HTML file per direction: inline CSS, tokens as CSS custom properties at `:root`, fonts by `<link>` from Google Fonts or Fontshare. No build step.
-- Show the real job: the first screen plus two or three representative sections or screens (for an app, the main work screen and one state such as empty or error). Real copy from the brief; a missing fact becomes a labeled slot, never an invented metric, logo, or testimonial.
+- One self-contained HTML file per direction: inline CSS, the spec's tokens as CSS custom properties at `:root`, fonts by `<link>` from Google Fonts or Fontshare. No build step.
+- The spec's content sections in order, with its real copy and images; a missing fact stays a labeled slot, never an invented metric, logo, or testimonial.
 - Responsive at 375, 768, 1280, and 1440 widths with no horizontal scroll.
-- Copy `assets/viewer.html` to `directions/index.html` and set its list: the board first, then each direction file.
 
 ## Images
 
-Without an image-generation tool the user named in this conversation, use free stock:
+Dold picks the images while writing the spec. Without an image-generation tool the user named in this conversation, use free stock:
 
 1. Openverse, no key: `https://api.openverse.org/v1/images/?q=<terms>&license_type=commercial&page_size=10`. Use the result's `url`; record `creator`, `license`, and `foreign_landing_url`.
 2. Unsplash or Pexels pages through the browser when Openverse is thin, linking the image URL from the photo page.
@@ -50,7 +53,7 @@ Link images remotely; download nothing without asking. Pick photos that show the
 
 ## Floor
 
-Every prototype holds these, unless the brief asks otherwise:
+Dold checks every built page against these, unless the brief asks otherwise, and returns each failure to the builder:
 
 - Each screen has one primary action, visible without scrolling at 1280 x 800.
 - Body text at least 16px, line length under about 80 characters, one icon set at one stroke.
@@ -61,8 +64,7 @@ Every prototype holds these, unless the brief asks otherwise:
 - Surfaces flat or softly elevated with neutral shadows; decoration that carries no meaning (gradient washes, glows, frosted glass, emoji icons) stays out.
 - One orchestrated motion moment at most, plus feedback on user actions; a `prefers-reduced-motion` fallback.
 - Visible `:focus-visible` on every control.
+- Tokens, fonts, copy, and images match the spec; nothing outside it was added.
 - Template check: swap the product name for a competitor's. If the page still fits, push the world harder in copy, imagery, and the signature.
 
-## Present
-
-Open `directions/index.html` in the browser when available and check the board and each direction at every width before showing it. Then give the user, per direction: name, thesis, signature, risk, and the recommendation with its reason.
+Check in the browser when available, at every width, before showing anything to the user.

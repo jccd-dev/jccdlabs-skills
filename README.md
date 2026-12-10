@@ -51,7 +51,7 @@ Ask for a skill by name in plain text, such as "Use Kurobe to fix this." Rimuru 
 | [shuna-test-triage](skills/shuna-test-triage/SKILL.md) | Choose meaningful test coverage |
 | [kaijin-verification-builder](skills/kaijin-verification-builder/SKILL.md) | Write a reusable verification procedure |
 | [geld-optimizer](skills/geld-optimizer/SKILL.md) | Make working code faster or smaller, with measured proof |
-| [dold-designer](skills/dold-designer/SKILL.md) | Interview, three HTML directions, then a design system before the build |
+| [dold-designer](skills/dold-designer/SKILL.md) | Grilling interview, three direction specs a design skill builds, then a design system before the build |
 | [shion-pr](skills/shion-pr/SKILL.md) | File, check, and review pull requests |
 | [gobta-shipper](skills/gobta-shipper/SKILL.md) | Ship a change to a PR ready to merge |
 | [octagram-council](skills/octagram-council/SKILL.md) | Have one or more models score and improve work |

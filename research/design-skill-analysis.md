@@ -6,6 +6,7 @@ Date: 2026-12-10. Scope: a pre-build design skill (interview → references → 
 
 | Source | Size | Take | Leave |
 |---|---|---|---|
+| mattpocock/grilling (v0.13.0) | 300 words | Design tree worked in rounds: ask the whole frontier, each question numbered with a recommended answer that "yes" accepts; facts looked up, never asked; done when the frontier is empty and the user confirms | Its generic tree: Dold supplies the design stages as the dependency order |
 | anthropics/frontend-design | 1.5k words | "Ground in the subject" (audience + primary job before style); the 5 AI-default clusters (cream+serif+terracotta, black+acid accent, broadsheet hairlines, SaaS card kit, template chrome); plan → review plan against brief → build; "spend boldness in one place"; UX-writing rules | Build/CSS advice (out of scope) |
 | nextlevelbuilder/ui-ux-pro-max (design-system: 69k installs) | 2.5k + CSV data | Product-type → style/palette/font lookup idea; priority table (a11y, touch 44px, contrast 4.5:1); design dials (variance, motion, density); MASTER.md + page overrides | Python search over 194 canned palettes: produces the same palettes for every "SaaS", which is the slop we're fighting |
 | calesthio/visual-style-direction | 5.6k | Constraints before aesthetics; reference ledger (observed → mechanism → identity to exclude); 2–4 routes differing on ≥3 structural axes, "Route B is not a color swap"; thesis = intent + tension + behavior rule; invariants / controlled variables / anti-patterns; color by role not swatch | Film/lighting/camera/ICC sections |
