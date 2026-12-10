@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design directions</title>
+<style>
+  :root { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
+  body { margin: 0; background: Canvas; color: CanvasText; }
+  header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; background: Canvas; border-bottom: 1px solid color-mix(in oklch, CanvasText 12%, transparent); }
+  fieldset { display: flex; gap: 4px; border: 0; margin: 0; padding: 0; }
+  label { padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+  label:has(input:checked) { background: color-mix(in oklch, CanvasText 12%, transparent); }
+  label:has(input:focus-visible) { outline: 2px solid Highlight; }
+  input { position: absolute; opacity: 0; }
+  main { display: flex; justify-content: center; padding: 24px 16px; }
+  iframe { border: 1px solid color-mix(in oklch, CanvasText 15%, transparent); border-radius: 8px; height: calc(100vh - 120px); max-width: 100%; background: white; }
+</style>
+</head>
+<body>
+<header>
+  <fieldset id="dirs" aria-label="Direction"></fieldset>
+  <fieldset id="sizes" aria-label="Width"></fieldset>
+  <a id="open" target="_blank" rel="noopener">Open alone</a>
+</header>
+<main><iframe id="frame" title="Direction preview"></iframe></main>
+<script>
+  // Set by Dold: one entry per direction file in this folder.
+  const DIRECTIONS = [
+    { file: "board.html", name: "Board" },
+    { file: "a.html", name: "A" },
+    { file: "b.html", name: "B" },
+    { file: "c.html", name: "C" },
+  ];
+  const SIZES = [["Phone", 375], ["Tablet", 768], ["Laptop", 1280], ["Wide", 1440]];
+  const frame = document.getElementById("frame"), open = document.getElementById("open");
+  const radios = (id, items, onPick) => items.forEach(([label, value], i) => {
+    const l = document.createElement("label"), r = document.createElement("input");
+    Object.assign(r, { type: "radio", name: id, checked: i === 0 });
+    r.addEventListener("change", () => onPick(value));
+    l.append(r, label);
+    document.getElementById(id).append(l);
+  });
+  const show = (file) => { frame.src = file; open.href = file; };
+  radios("dirs", DIRECTIONS.map((d) => [d.name, d.file]), show);
+  radios("sizes", SIZES, (w) => (frame.style.width = w + "px"));
+  show(DIRECTIONS[0].file);
+  frame.style.width = SIZES[0][1] + "px";
+</script>
+</body>
+</html>

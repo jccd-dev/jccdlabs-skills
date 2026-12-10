@@ -1,6 +1,8 @@
 # JCCDLabs Skills
 
-Thirteen development skills for planning, building, investigating, reviewing, verifying, optimizing, and shipping code through pull requests. The names come from Rimuru's companions in *That Time I Got Reincarnated as a Slime*.
+![JCCDLabs Skills: chibi versions of Rimuru and his companions, one per skill](assets/banner.jpg)
+
+Fourteen skills for designing, planning, building, investigating, reviewing, verifying, optimizing, and shipping code through pull requests. The names come from Rimuru's companions in *That Time I Got Reincarnated as a Slime*.
 
 ## Install
 
@@ -10,7 +12,7 @@ You need Node.js. Preview the collection:
 npx skills add jccd-dev/jccdlabs-skills --list
 ```
 
-Install interactively, or install all thirteen for Codex, Claude Code, and OpenCode in the current project:
+Install interactively, or install all fourteen for Codex, Claude Code, and OpenCode in the current project:
 
 ```sh
 npx skills add jccd-dev/jccdlabs-skills
@@ -49,6 +51,7 @@ Ask for a skill by name in plain text, such as "Use Kurobe to fix this." Rimuru 
 | [shuna-test-triage](skills/shuna-test-triage/SKILL.md) | Choose meaningful test coverage |
 | [kaijin-verification-builder](skills/kaijin-verification-builder/SKILL.md) | Write a reusable verification procedure |
 | [geld-optimizer](skills/geld-optimizer/SKILL.md) | Make working code faster or smaller, with measured proof |
+| [dold-designer](skills/dold-designer/SKILL.md) | Interview, three HTML directions, then a design system before the build |
 | [shion-pr](skills/shion-pr/SKILL.md) | File, check, and review pull requests |
 | [gobta-shipper](skills/gobta-shipper/SKILL.md) | Ship a change to a PR ready to merge |
 | [octagram-council](skills/octagram-council/SKILL.md) | Have one or more models score and improve work |

@@ -2,7 +2,7 @@
 
 ## Start here
 
-Use **Rimuru** when you want the agent to choose the workflow. You do not need to remember all thirteen skills or run them in sequence. Mention a specialist directly when you already know the job.
+Use **Rimuru** when you want the agent to choose the workflow. You do not need to remember all fourteen skills or run them in sequence. Mention a specialist directly when you already know the job.
 
 Describe the outcome, the problem, and real constraints. Let the agent recommend an implementation. If you already have an idea, say whether it is a requirement or a suggestion it may challenge.
 
@@ -139,6 +139,16 @@ TDD is used for bug fixes when a failing test is cheap, and whenever you say "Us
 **Expected result:** a baseline first (checks pass, metric measured, golden tests added when behavior isn't covered), changes in slices that are kept only when checks pass and the metric improves, and a before-and-after table. Wins outside the target are listed, not chased.
 
 **Adjust when:** it changes behavior, weakens a test to pass, claims a gain without a measurement, or wanders outside the target.
+
+### Dold Designer — design before the build
+
+**Use when:** a new app or site needs its look decided before code: who it is for, three style directions to compare, then a design system. Also when you need a palette built, or want your own palette adjusted for contrast. It stops at the design system; fitting HeroUI or shadcn is build work.
+
+**Example:** "Use Dold for a booking app for small barbershops. Here are three screenshots I like."
+
+**Expected result:** a staged interview (what and why, then who, then what exists, then feel, then references), each question with choices built from your earlier answers; `brief.md`; a style board where each direction shows the same parts (palette, type, buttons, statuses, a key component, a row, its signature) in its real fonts and colors, plus three HTML prototypes, all in a viewer that switches between phone, tablet, laptop, and wide widths; `direction.html`, a full style tile for the one you pick with its rules written beside each part; then `DESIGN.md`, `tokens.css`, and a `system.html` preview. Everything lands in `.slime/design/`. Colors come from `scripts/palette.mjs`, so every text and control pair passes WCAG AA contrast in light and dark. Images are free stock with credits unless you name an image model.
+
+**Adjust when:** it asks about feel before knowing the user and job, offers directions that differ only in color, invents metrics or logos, or reports a palette without the contrast table.
 
 ## Keep time and cost proportionate
 

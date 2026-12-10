@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jccdlabs-skills",
-  "version": "0.11.0",
-  "description": "Thirteen concise development workflows inspired by Rimuru's companions.",
+  "version": "0.12.0",
+  "description": "Fourteen concise development and design workflows inspired by Rimuru's companions.",
   "author": {
     "name": "JC",
     "url": "https://github.com/jccd-dev"

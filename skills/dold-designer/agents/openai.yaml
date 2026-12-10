@@ -1,0 +1,6 @@
+interface:
+  display_name: "Dold — Design"
+  short_description: "Interview, three HTML directions, then a design system before the build"
+  default_prompt: "Use $dold-designer to prepare the design for my new app: interview me, show three directions, then write the design system."
+policy:
+  allow_implicit_invocation: false
